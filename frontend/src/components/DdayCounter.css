@@ -134,3 +134,19 @@
 }
 
 .dday strong { margin-left: 8px; color: #3048af; }
+
+.exam strong.urgent {
+  text-decoration: underline;
+  text-decoration-color: #ffad47;
+  text-underline-offset: .12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exam strong.urgent {
+    animation: dday-blink 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes dday-blink {
+  50% { opacity: .6; }
+}
