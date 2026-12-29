@@ -29,6 +29,11 @@ function formatDday(diff: number): string {
   return diff > 0 ? `D-${diff}` : `D+${-diff}`;
 }
 
+function DdayLabel({ days }: { days: number }) {
+  const className = days < 0 ? 'past' : days <= 7 ? 'urgent' : '';
+  return <strong className={className}>{formatDday(days)}</strong>;
+}
+
 function ExamForm({ item, today, onSave, onCancel }: {
   item?: Exam;
   today: Date;
@@ -56,7 +61,7 @@ function ExamForm({ item, today, onSave, onCancel }: {
       </form>
       {examDate && (
         <p className="dday" role="status">
-          {examName} <strong>{formatDday(calcDday(examDate, today))}</strong>
+          {examName} <DdayLabel days={calcDday(examDate, today)} />
         </p>
       )}
     </>
@@ -132,7 +137,7 @@ export default function DdayCounter() {
       <div className="landscape">
         <div className="summary" aria-live="polite">
           <h2>{exam?.name ?? '⏰ 시험 D-Day'}</h2>
-          <strong>{exam ? formatDday(calcDday(exam.date, today)) : 'D-?'}</strong>
+          {exam ? <DdayLabel days={calcDday(exam.date, today)} /> : <strong>D-?</strong>}
           {exam ? (
             <time dateTime={exam.date}>
               {new Date(exam.date).toLocaleDateString('ko-KR', {
@@ -157,7 +162,7 @@ export default function DdayCounter() {
             <li key={index}>
               {editor === item ? renderForm(item) : (
                 <div className="exam-row">
-                  <strong className={days < 0 ? 'past' : ''}>{formatDday(days)}</strong>
+                  <DdayLabel days={days} />
                   <div>
                     <b>{item.name}</b>
                     <time dateTime={item.date}>{item.date}</time>
