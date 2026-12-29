@@ -1,0 +1,25 @@
+#root {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: radial-gradient(#dce4f4 1px, transparent 1px) center / 22px 22px;
+}
+
+.app {
+  width: min(760px, 92%);
+  padding: 3rem 0;
+  text-align: center;
+  word-break: keep-all;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5vw, 2.35rem);
+  letter-spacing: -0.05em;
+}
+
+.app > p {
+  margin: .7rem 0 2rem;
+  color: #465c78;
+  line-height: 1.7;
+}

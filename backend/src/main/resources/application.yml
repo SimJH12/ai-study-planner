@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: planner
+  datasource:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:planner}
+    username: ${DB_USER:planner}
+    password: ${DB_PASSWORD:planner1234}
+  jpa:
+    hibernate:
+      ddl-auto: update        # 엔티티를 보고 테이블 자동 생성/수정 (학습용)
+    open-in-view: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health       # /actuator/health 공개 (배포 시 상태 확인용)
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-flash-lite-latest}
